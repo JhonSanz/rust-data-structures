@@ -9,7 +9,12 @@
 /// "Buzz" si solo de 5, y el número como texto en otro caso.
 /// Requisito: usa un `match` sobre la tupla `(n % 3, n % 5)`.
 fn fizzbuzz(n: u32) -> String {
-    todo!()
+    match n {
+        x if x % 3 == 0 && x % 5 == 0 => "FizzBuzz".to_string(),
+        x if x % 3 == 0 => "Fizz".to_string(),
+        x if x % 5 == 0 => "Buzz".to_string(),
+        _ => n.to_string(),
+    }
 }
 
 #[test]
@@ -27,9 +32,15 @@ fn reto_1_fizzbuzz() {
 /// RETO 2 — Calificaciones
 /// Clasifica una nota de 0 a 10:
 ///   0–4 "suspenso" · 5–6 "aprobado" · 7–8 "notable" · 9–10 "sobresaliente" · otra "inválida"
-/// Requisito: un único `match` con rangos (`a..=b`).
+/// Requisito: un único `match` con rangos (`a..=b`). 
 fn clasificar_nota(nota: u8) -> &'static str {
-    todo!()
+    match nota {
+        _ if nota >= 0  && nota <= 4 => "suspenso",
+        _ if nota >= 5  && nota <= 6 => "aprobado",
+        _ if nota >= 7  && nota <= 8 => "notable",
+        _ if nota >= 9  && nota <= 10 => "sobresaliente",
+        _  => "inválida",
+    }
 }
 
 #[test]
@@ -52,7 +63,13 @@ fn reto_2_clasificar_nota() {
 /// Devuelve el menor número positivo divisible por a y por b (a, b ≥ 1).
 /// Requisito: usa `loop` y devuelve el resultado con `break valor`.
 fn mcm(a: u64, b: u64) -> u64 {
-    todo!()
+    let mut i = 1;
+    loop {
+        if (i % a == 0 && i % b == 0) {
+            break i;
+        }
+        i += 1;
+    }
 }
 
 #[test]

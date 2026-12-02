@@ -7,7 +7,8 @@
 /// RETO 1 — Temperatura
 /// Convierte grados Celsius a Fahrenheit:  F = C × 9/5 + 32
 fn celsius_a_fahrenheit(c: f64) -> f64 {
-    todo!()
+    let res: f64 = (c * 9.0/5.0) + 32.0;
+    return res;
 }
 
 #[test]
